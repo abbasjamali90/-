@@ -1,0 +1,8 @@
+{
+  "appId": "ir.daftar.parvande",
+  "appName": "دفتر پرونده‌های قضایی",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

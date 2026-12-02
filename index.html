@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14243a">
+<title>دفتر پرونده‌های قضایی</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#14243a;--navy2:#203a59;--gold:#c6a66b;--bg:#f3f5f8;--paper:#fff;--ink:#202b38;--muted:#718096;--line:#e2e8f0;--green:#1d8069;--red:#b94b4b;--shadow:0 8px 24px #14243a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:22px max(18px,calc((100vw - 1100px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:1px solid #ffffff55;border-radius:13px;display:grid;place-items:center;font-size:22px;color:var(--gold)}
+h1{font-size:20px;margin:0}header p{margin:3px 0 0;color:#d5deea;font-size:12px}
+main{max-width:1100px;margin:22px auto;padding:0 16px 60px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+button,.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer;background:var(--navy);color:white}
+button.secondary{background:white;color:var(--navy);border:1px solid var(--line)}button.gold{background:var(--gold);color:#182638}button.danger{background:#fff1f1;color:var(--red);border:1px solid #f2d2d2}
+button:disabled{opacity:.45;cursor:not-allowed}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+.panel,.section{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.sidebar{padding:15px;position:sticky;top:12px}.sidehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sidehead strong{font-size:14px}
+input,textarea{font:inherit;color:var(--ink);width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fff;outline:none}
+input:focus,textarea:focus{border-color:#9db1c8;box-shadow:0 0 0 3px #203a5910}
+.search{margin:8px 0 12px}.record-list{display:flex;flex-direction:column;gap:7px;max-height:55vh;overflow:auto}
+.record{padding:10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:white;text-align:right;color:var(--ink);width:100%}
+.record.active{border-color:var(--gold);background:#fbf8f1}.record b{display:block;font-size:13px}.record small{color:var(--muted)}
+.content{min-width:0}.case-head{padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.case-head h2{font-size:17px;margin:0}.case-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.sections{display:flex;flex-direction:column;gap:11px}.section{overflow:hidden}.section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;gap:12px;background:#fff}
+.section-head strong{font-size:14px}.section-head small{color:var(--muted);font-size:11px}.chev{color:var(--gold);font-size:18px}
+.section-body{padding:0 15px 15px;display:none}.section.open .section-body{display:block}.field{border:1px solid var(--line);border-radius:11px;padding:11px;margin-top:10px;background:#fcfdff}
+.field-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.field label{font-size:12px;font-weight:bold}.field textarea{min-height:80px;resize:vertical;font-size:13px}
+.meta{font-size:11px;color:var(--muted)}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.save-note{font-size:11px;color:var(--green);margin-right:auto}
+.footer-note{color:var(--muted);font-size:11px;text-align:center;margin-top:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{position:static}.record-list{max-height:220px}.case-head{align-items:flex-start}header{padding:18px}.toolbar button{flex:1}}
+@media print{header,.sidebar,.toolbar,.case-head .actions,.footer-note,.section-head .chev{display:none!important}body{background:white}.layout{display:block}main{margin:0;padding:0}.section{break-inside:avoid;box-shadow:none}.section-body{display:block!important}.section-head{padding:8px}.field textarea{border:0;min-height:40px}.case-head{display:block;border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">⚖</div><div><h1>دفتر پرونده‌های قضایی</h1><p>سامانه شخصی ثبت، تنظیم و نگهداری اطلاعات پرونده‌ها</p></div></div><div style="font-size:11px;color:#d5deea">نسخه وب و اندروید</div></div></header>
+<main>
+<div class="toolbar">
+<button class="gold" id="newBtn">＋ پرونده جدید</button>
+<button class="secondary" id="exportBtn">خروجی پرونده (Word)</button>
+<button class="secondary" id="pdfBtn">چاپ / ذخیره PDF</button>
+<button class="secondary" id="backupBtn">پشتیبان‌گیری</button>
+<button class="secondary" id="importBtn">بازیابی پشتیبان</button>
+<input type="file" id="importFile" accept="application/json" hidden>
+</div>
+<div class="layout">
+<aside class="panel sidebar">
+<div class="sidehead"><strong>پرونده‌های ثبت‌شده</strong><span class="meta" id="count">۰ پرونده</span></div>
+<input class="search" id="search" placeholder="جست‌وجو در شماره پرونده یا اشخاص…">
+<div class="record-list" id="recordList"></div>
+</aside>
+<section class="content">
+<div class="panel case-head">
+<div><h2 id="caseTitle">پرونده جدید</h2><p id="caseSub">برای شروع، اطلاعات پرونده را وارد کنید.</p></div>
+<div class="actions"><button class="secondary" id="renameBtn">ویرایش عنوان</button><button class="danger" id="deleteBtn">حذف پرونده</button></div>
+</div>
+<div class="sections" id="sections"></div>
+<div class="footer-note">اطلاعات این نسخه به‌صورت محلی در همین مرورگر ذخیره می‌شود. برای انتقال دستگاه، پشتیبان‌گیری کنید.</div>
+</section>
+</div>
+</main>
+<script>
+const groups=[
+{title:"۱. مشخصات پرونده",fields:["شماره پرونده","شاکی","متهم","عنوان اتهامی","تاریخ وقوع جرم","تاریخ طرح شکایت"]},
+{title:"۲. ادعاها و اظهارات شاکی",fields:["شرح شکایت","اظهارات شاکی"]},
+{title:"۳. دفاعیات و اظهارات متهم",fields:["دفاعیات متهم","اظهارات متهم"]},
+{title:"۴. دلایل و مستندات موجود در پرونده",fields:["گزارش ضابطان","اظهارات شهود","نظریه کارشناسی","تحقیقات محلی","اسناد و مدارک","اقرار","سایر دلایل و مستندات"]},
+{title:"۵. اقدامات و روند رسیدگی قضایی",fields:["اقدامات و روند رسیدگی به ترتیب زمانی"]},
+{title:"۶. تصمیمات و نظریات مراجع قضایی",fields:["تصمیمات دادسرا","قرار صادرشده","کیفرخواست","رأی بدوی","رأی تجدیدنظر","سایر تصمیمات"]},
+{title:"۷. بررسی حقوقی پرونده",fields:["بررسی حقوقی"]},
+{title:"۸. ابهامات و موارد نیازمند بررسی بیشتر",fields:["ابهامات","موارد نیازمند بررسی بیشتر"]}
+];
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let records=[],current=null,openedGroups=new Set([0]),openedFields=new Set();
+function load(){try{records=JSON.parse(localStorage.getItem("daftar_cases")||"[]")}catch{records=[]}if(!records.length){const r=makeRecord("پرونده شماره ۱");records=[r]}current=records[0].id;save();render()}
+function makeRecord(name){return{id:uid(),name,created:new Date().toISOString(),data:{}}}
+function save(){localStorage.setItem("daftar_cases",JSON.stringify(records));$("count").textContent=fa(records.length)+" پرونده"}
+function fa(n){return Number(n).toLocaleString("fa-IR")}
+function active(){return records.find(r=>r.id===current)}
+function displayName(r){let no=r.data["شماره پرونده"];return (no?`پرونده ${no}`:r.name)}
+function render(){renderList();renderEditor()}
+function renderList(){let q=$("search").value.trim().toLowerCase();$("recordList").innerHTML="";let filtered=records.filter(r=>(displayName(r)+" "+Object.values(r.data).join(" ")).toLowerCase().includes(q));if(!filtered.length){$("recordList").innerHTML='<div class="empty">پرونده‌ای پیدا نشد.</div>';return}
+filtered.forEach(r=>{let b=document.createElement("button");b.className="record"+(r.id===current?" active":"");b.innerHTML=`<b>${esc(displayName(r))}</b><small>${esc(r.data["شاکی"]||"بدون نام شاکی")} · ${esc(r.data["متهم"]||"بدون نام متهم")}</small>`;b.onclick=()=>{current=r.id;openedGroups=new Set([0]);openedFields.clear();render()};$("recordList").appendChild(b)})}
+function renderEditor(){let r=active();if(!r)return;$("caseTitle").textContent=displayName(r);$("caseSub").textContent="آخرین تغییرات به‌صورت خودکار ذخیره می‌شوند.";let host=$("sections");host.innerHTML="";
+groups.forEach((g,i)=>{let sec=document.createElement("article");sec.className="section"+(openedGroups.has(i)?" open":"");let head=document.createElement("div");head.className="section-head";head.innerHTML=`<div><strong>${g.title}</strong><br><small>${fa(g.fields.filter(f=>(r.data[f]||"").trim()).length)} از ${fa(g.fields.length)} فیلد تکمیل‌شده</small></div><span class="chev">${openedGroups.has(i)?"−":"＋"}</span>`;head.onclick=()=>{openedGroups.has(i)?openedGroups.delete(i):openedGroups.add(i);renderEditor()};sec.appendChild(head);
+let body=document.createElement("div");body.className="section-body";g.fields.forEach((f,j)=>{let key=i+"-"+j,box=document.createElement("div");box.className="field";let top=document.createElement("div");top.className="field-top";let lab=document.createElement("label");lab.textContent=f;let toggle=document.createElement("button");toggle.className="secondary";toggle.style.padding="4px 9px";toggle.textContent=openedFields.has(key)?"بستن کادر":"باز کردن کادر";top.append(lab,toggle);box.appendChild(top);let area=document.createElement("textarea");area.placeholder="متن "+f+" را وارد کنید…";area.value=r.data[f]||"";area.style.display=openedFields.has(key)?"block":"none";toggle.onclick=()=>{openedFields.has(key)?openedFields.delete(key):openedFields.add(key);area.style.display=openedFields.has(key)?"block":"none";toggle.textContent=openedFields.has(key)?"بستن کادر":"باز کردن کادر"};area.oninput=()=>{r.data[f]=area.value;save();$("caseTitle").textContent=displayName(r);renderList();top.querySelector("label").textContent=f};box.appendChild(area);body.appendChild(box)});sec.appendChild(body);host.appendChild(sec)})}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("newBtn").onclick=()=>{let r=makeRecord("پرونده جدید");records.unshift(r);current=r.id;openedGroups=new Set([0]);openedFields.clear();save();render()};
+$("search").oninput=renderList;
+$("deleteBtn").onclick=()=>{if(!active())return;if(!confirm("این پرونده حذف شود؟ این عمل قابل بازگشت نیست."))return;records=records.filter(r=>r.id!==current);if(!records.length)records=[makeRecord("پرونده جدید")];current=records[0].id;save();render()};
+$("renameBtn").onclick=()=>{let r=active();let n=prompt("عنوان نمایشی پرونده:",r.name);if(n&&n.trim()){r.name=n.trim();save();render()}};
+function fullText(r){let out=[displayName(r),"=" .repeat(45)];groups.forEach(g=>{let lines=g.fields.filter(f=>(r.data[f]||"").trim()).map(f=>f+"：\n"+r.data[f]);if(lines.length)out.push("\n"+g.title+"\n"+lines.join("\n\n"))});return out.join("\n")}
+$("exportBtn").onclick=()=>{let r=active();if(!r)return;let htmlDoc=`<html lang="fa" dir="rtl"><meta charset="utf-8"><body style="font-family:Tahoma;line-height:2"><h2>${esc(displayName(r))}</h2>${groups.map(g=>{let fs=g.fields.filter(f=>(r.data[f]||"").trim());return fs.length?`<h3>${esc(g.title)}</h3>`+fs.map(f=>`<h4>${esc(f)}</h4><p style="white-space:pre-wrap">${esc(r.data[f])}</p>`).join(""):""}).join("")}</body></html>`;let blob=new Blob(["\ufeff",htmlDoc],{type:"application/msword"});download(blob,(displayName(r).replace(/[\\/:*?"<>|]/g,"_")||"parvande")+".doc")};
+$("pdfBtn").onclick=()=>window.print();
+$("backupBtn").onclick=()=>download(new Blob([JSON.stringify(records,null,2)],{type:"application/json"}),"daftar-parvande-backup.json");
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!Array.isArray(data)||!data.every(x=>x.id&&x.data))throw Error();if(confirm("پشتیبان وارد شود؟ پرونده‌های فعلی با اطلاعات پشتیبان جایگزین می‌شوند.")){records=data;current=records[0]?.id||null;if(!records.length)records=[makeRecord("پرونده جدید")],current=records[0].id;save();render()}}catch{alert("فایل پشتیبان معتبر نیست.")}e.target.value=""};
+function download(blob,name){let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+load();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
